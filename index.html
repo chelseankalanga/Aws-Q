@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Forever</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="back-btn" id="backBtn" onclick="goHome()" style="display:none;">← Back to Home</button>
+    <section id="home">
+        <div class="hero">
+            <h1>Our Little Forever</h1>
+            <p class="subtitle">Every moment with you is a story I want to keep forever.</p>
+            <button onclick="showSection('howwemet')">How We Met</button>
+            <button onclick="showSection('counter')">Our Days Together</button>
+            <button onclick="showSection('reasons')">Why I Love You</button>
+            <button onclick="showSection('letters')">Open When...</button>
+            <button onclick="showSection('song')">Our Song</button>
+            <button onclick="showMemories()">See Our Memories</button>
+            <button onclick="showSection('future')">Future Plans</button>
+        </div>
+    </section>
+
+    <section id="howwemet" class="section" style="display:none;">
+        <h2>How We Met 💕</h2>
+        <div class="story-container">
+            <div class="story-card">
+                <div class="story-number">1</div>
+                <h3>Instagram Magic</h3>
+                <p>We met through Instagram. He replied on my story saying "pretty or cute" and I fell in love on the 5th of May.</p>
+            </div>
+            <div class="story-card">
+                <div class="story-number">2</div>
+                <h3>First "I Love You"</h3>
+                <p>Ntokozo said "I love you" first. 💕</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="counter" class="section" style="display:none;">
+        <h2>Our Love Story</h2>
+        <div class="counter-box">
+            <div class="counter-item">
+                <span class="counter-number" id="days">277</span>
+                <span class="counter-label">Days in Love ❤️</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="months">9</span>
+                <span class="counter-label">Months Locked In 🔒</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="anniversary">0</span>
+                <span class="counter-label">Days Until Anniversary 💍</span>
+            </div>
+        </div>
+        <p class="counter-message">Since 22nd May 2025 💕</p>
+    </section>
+
+    <section id="reasons" class="section" style="display:none;">
+        <h2>Why I Love You</h2>
+        <div class="reason-box">
+            <p id="reason-text">Click the button to see why you're my everything 💕</p>
+            <button onclick="showReason()">Show Me Love</button>
+        </div>
+    </section>
+
+    <section id="letters" class="section" style="display:none;">
+        <h2>Open When...</h2>
+        <div class="letters-grid">
+            <div class="letter-card" onclick="openLetter(0)">
+                <div class="envelope">💌</div>
+                <p>When you feel sad</p>
+            </div>
+            <div class="letter-card" onclick="openLetter(1)">
+                <div class="envelope">💌</div>
+                <p>When you miss me</p>
+            </div>
+            <div class="letter-card" onclick="openLetter(2)">
+                <div class="envelope">💌</div>
+                <p>When we disagree</p>
+            </div>
+            <div class="letter-card" onclick="openLetter(3)">
+                <div class="envelope">💌</div>
+                <p>When you feel insecure</p>
+            </div>
+            <div class="letter-card" onclick="openLetter(4)">
+                <div class="envelope">💌</div>
+                <p>When you can't sleep</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="song" class="section" style="display:none;">
+        <h2>Our Song 🎵</h2>
+        <div class="song-box">
+            <div class="vinyl">🎵</div>
+            <h3>This song reminds me of you</h3>
+            <p class="song-note">Every time I hear this, I think of you 💕</p>
+            <audio id="ourSong" controls style="margin-top: 20px; width: 100%;">
+                <source src="audio/WhatsApp Video 2026-02-23 at 15.10.18.mp4" type="audio/mp4">
+            </audio>
+        </div>
+    </section>
+
+    <section id="future" class="section" style="display:none;">
+        <h2>Our Forever Plans 🌍</h2>
+        <div class="future-grid">
+            <div class="future-card">
+                <span class="future-icon">✈️</span>
+                <h3>Trips We'll Take</h3>
+                <ul>
+                    <li>Cape Town (Local) 🇿🇦</li>
+                    <li>Greece (International) 🇬🇷</li>
+                </ul>
+            </div>
+            <div class="future-card">
+                <span class="future-icon">💰</span>
+                <h3>Goals We'll Achieve</h3>
+                <ul>
+                    <li>travel the world together</li>
+                    <li>Healthy financial relationship</li>
+                    <li>Build a life together</li>
+                </ul>
+            </div>
+            <div class="future-card">
+                <span class="future-icon">🏠</span>
+                <h3>When We Move In</h3>
+                <ul>
+                    <li>Buy a Golden Retriever puppy 🐕</li>
+                    <li>Our first baby together!</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="memories" style="display:none;">
+        <h2>Our Beautiful Memories</h2>
+        <div class="timeline" id="timeline"></div>
+    </section>
+
+    <div id="modal" class="modal" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('modal').style.display='none'">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Ntokozo ❤️ Andile</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
